@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Hbiba ❤️</title>
+<title>A Gift For My Sweetheart ❤️</title>
 <style>
 * { box-sizing: border-box; }
 
@@ -12,121 +12,175 @@ body {
   margin: 0;
   min-height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  background: radial-gradient(circle, #421444, #100716);
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle, #511342, #100515);
   font-family: Arial, sans-serif;
   color: white;
   text-align: center;
-  padding: 20px;
 }
 
-.card {
-  max-width: 480px;
-  padding: 35px 25px;
-  border: 1px solid #ff80c8;
+.container { padding: 25px; }
+
+h1 {
+  color: #ff9bd9;
+  text-shadow: 0 0 20px #ff38b7;
+}
+
+.gift {
+  position: relative;
+  width: 190px;
+  height: 150px;
+  margin: 100px auto 45px;
+  animation: float 2s infinite ease-in-out;
+}
+
+.box {
+  position: absolute;
+  bottom: 0;
+  width: 190px;
+  height: 120px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff4da6, #b52bdb);
+  box-shadow: 0 0 45px #ff43c888;
+}
+
+.lid {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: -12px;
+  width: 214px;
+  height: 35px;
+  border-radius: 8px;
+  background: #ff8bc9;
+  transition: 1s;
+}
+
+.ribbon {
+  position: absolute;
+  left: 75px;
+  top: 0;
+  width: 40px;
+  height: 120px;
+  background: #ffe1f3;
+  z-index: 2;
+}
+
+.bow {
+  position: absolute;
+  z-index: 5;
+  top: -65px;
+  left: 65px;
+  font-size: 60px;
+}
+
+button {
+  border: none;
+  border-radius: 40px;
+  padding: 17px 30px;
+  background: linear-gradient(45deg, #d72a9b, #ff75bc);
+  color: white;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  box-shadow: 0 0 25px #ff55bd77;
+}
+
+button:hover { transform: scale(1.08); }
+
+.open .lid {
+  transform: translateY(-120px) rotate(-20deg);
+}
+
+#message {
+  display: none;
+  max-width: 450px;
+  padding: 35px;
+  border: 1px solid #ff83cf;
   border-radius: 25px;
-  background: #ffffff0c;
-  box-shadow: 0 0 45px #ff40aa44;
-  animation: appear 1.5s ease;
+  background: #ffffff12;
+  box-shadow: 0 0 45px #ff45b766;
+  animation: appear 1s ease;
+}
+
+#message h2 {
+  color: #ff9bd9;
+  font-size: clamp(27px, 6vw, 42px);
+  text-shadow: 0 0 20px #ff55bd;
 }
 
 .heart {
-  font-size: 75px;
-  animation: beat 1s infinite;
-}
-
-h1 {
-  color: #ff9bd5;
-  text-shadow: 0 0 15px #ff4cb8;
-}
-
-p {
-  font-size: 18px;
-  line-height: 1.8;
-  color: #f5d9ef;
-}
-
-.signature {
-  margin-top: 25px;
-  color: #ff9bd5;
-  font-size: 23px;
-  font-weight: bold;
-}
-
-@keyframes beat {
-  50% { transform: scale(1.2); }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.floating {
   position: fixed;
   bottom: -30px;
-  animation: float 5s linear infinite;
+  animation: rise 5s linear forwards;
   pointer-events: none;
 }
 
 @keyframes float {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes rise {
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
-  <div class="heart">❤️</div>
+<div class="container" id="container">
+  <h1>A LITTLE GIFT FOR YOU 💗</h1>
+  <p>Someone has something special for you...</p>
 
-  <h1>For My Hbiba Dialy</h1>
-
-  <p>
-    I LOVE YOU HONEY 🥹💗<br>
-    Muahhhh 💋
-  </p>
-
-  <p>
-    Thank you for coming into my life and bringing
-    me so much joy and happiness.
-    You make my days brighter just by being you.
-    I'm so lucky to have you, and I hope I can
-    make you as happy as you make me.
-    You're my favorite person. ❤️
-  </p>
-
-  <div class="signature">
-    Forever yours,<br>
-    ADAM &lt;3
+  <div class="gift" id="gift">
+    <div class="lid"></div>
+    <div class="bow">🎀</div>
+    <div class="box"></div>
+    <div class="ribbon"></div>
   </div>
 
-  <div style="font-size:35px; margin-top:20px;">
-    💗 🌹 💗
+  <button id="openBtn" onclick="openGift()">
+    OPEN UR PRESENT 🎁
+  </button>
+
+  <div id="message">
+    <div style="font-size:65px">💗</div>
+    <h2>Sweetheart, I love u &lt;3</h2>
+    <p>Muahhhh 💋</p>
+    <div style="font-size:40px">🌹💕🌹</div>
+    <p style="color:#ffb8df">Forever yours, Adam ❤️</p>
   </div>
 </div>
 
 <script>
-const emojis = ["❤️", "💗", "💕", "💖", "💋"];
+function openGift() {
+  document.getElementById("gift").classList.add("open");
+  document.getElementById("openBtn").style.display = "none";
 
-setInterval(() => {
-  const heart = document.createElement("div");
-  heart.className = "floating";
-  heart.textContent =
-    emojis[Math.floor(Math.random() * emojis.length)];
+  setTimeout(() => {
+    document.getElementById("gift").style.display = "none";
+    document.getElementById("message").style.display = "block";
+    document.querySelector(".container h1").style.display = "none";
+    document.querySelector(".container > p").style.display = "none";
 
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.fontSize = "25px";
-  heart.style.animationDuration = (3 + Math.random() * 4) + "s";
-
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 7000);
-}, 450);
+    for (let i = 0; i < 45; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = ["💗","💖","💕","💋"][i % 4];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+  }, 1000);
+}
 </script>
 
 </body>
